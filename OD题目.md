@@ -1,4 +1,5 @@
 <hr/>
+
 ```
 VLAN 资源池
 输入1: 20-21,15,18,30,5-10
@@ -87,4 +88,53 @@ int main() {
     
     return 0;
 }
+```
+<hr/>
+
+```
+输入：仅包含数字、大小写字母的字符串，求包含最长的非严格递增连续的数字序列的长度
+输入：abc2234019A334bc              【2234】
+输出：4
+
+// Online C++ compiler to run C++ program online
+#include<iostream>
+#include<vector>
+#include<algorithm>
+#include<iomanip>
+#include<string>
+#include<exception> 
+#include<map>
+using namespace std;
+ 
+int main() {
+    string input_str;
+    cin >> input_str;
+            
+    int maxLength = 0;
+    int length = 0;
+    char maxChar = '0';  // 存储上一个数字字符
+    for (int i = 0; i < input_str.length(); i++) {
+        char c = input_str[i];
+        if (c >= maxChar && c <= '9') {  // 是数字，且大于上一个数字
+            length++;
+            maxChar = c;
+            if (length > maxLength) {
+                maxLength = length;
+            }
+        } else if (c >= '0' && c <= '9') {  // 是数字，但小于上一个数字
+            length = 1;
+            maxChar = c;
+        } else {  // 如果不是数字
+            length = 0;
+            maxChar = '0';
+        }
+    }
+    
+    cout << maxLength << endl;
+    
+    return 0;
+}
+思路：如果curChar不是数字，当前长度直接置为0，上一个数字也置为0
+      如果是curChar是数字，且curChar大于上一个数字，当前长度+1, 最大长度比较，更新上一个数字
+      如果是curChar是数字，且curChar小于上一个数字，当前长度置1，只更新上一个数字
 ```
