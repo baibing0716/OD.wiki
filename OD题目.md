@@ -139,3 +139,124 @@ int main() {
       如果是curChar是数字，且curChar大于上一个数字，当前长度+1, 最大长度比较，更新上一个数字
       如果是curChar是数字，且curChar小于上一个数字，当前长度置1，只更新上一个数字
 ```
+<hr/>
+
+```
+// 求字符串的最长公共前缀
+--------------------------------------解法一------------------------------------------
+（1） 横向扫描    要求所有的字符串的公共最长子串 则先解决两个两个串的公共前缀
+    // 先求出两个串的公共前缀
+    string longestCommonPrefix(const string& s1,  const string& s2)
+    {
+        int length = min(s1.size(), s2.size());
+        int index = 0;
+        for (int i = 0; i < length; i++) {
+            if (s1[i] != s2[i]) {
+                break;
+            }
+            index++;                
+        }
+        return s1.substr(0, index);
+    }
+    // 遍历所有串 记录最长公共前缀
+    string longestCommonPrefix(vector<string>& strs) {
+        if (strs.size() == 0) {
+            return "";
+        }
+        int count = strs.size();
+        string prefix = strs[0];
+        for (int i = 1; i < count; i++) {
+            // 将求出的公共前缀 与当前串比较
+            prefix = longestCommonPrefix(prefix, strs[i]);
+            // 如果有一次求出的公共前缀是""则直接退出---好好理解下因为有一次为空 说明最长的前缀就是“”
+            if (!prefix.size()) {
+                break;
+            }
+        }
+        return prefix;
+    }
+--------------------------------------解法二------------------------------------------
+（2） 纵向扫描 ---从前向后遍历所有字符串的第1列，比较相同列上字符是否相同，相同继续比较下一列 不同：则当前不属于公共前缀
+    string longestCommonPrefix(vector<string>& strs) {
+        if (strs.size() == 0) {
+            return "";
+        }
+        int len = strs[0].length();             // 因为最长的公共前缀不可能超过某个元素的长度，所以随便取一个即可
+        int cnt = strs.size();                  // 统计串的个数
+        for (int i = 0; i < len; i++) {
+            char c = strs[0][i];                 // 取出第一个字符串的 某列的字符
+            for (int j = 1; j < cnt; ++j) {
+                if (c != strs[j][i] || i == strs[j].size()) {     // 如果i已经达到某个字符串的尾部则直接截取
+                    return strs[0].substr(0, i);
+                }
+            }
+        }
+        return strs[0];
+    }
+--------------------------------------解法三------------------------------------------
+（3） 分治法
+string longestCommonPrefix(vector<string>& strs) {
+    if (!strs.size()) {
+        return "";
+    }
+    else {
+        return longestCommonPrefix(strs, 0, strs.size() - 1);
+    }
+}
+
+string longestCommonPrefix(const vector<string>& strs, int start, int end) {    // 分解操作
+    if (start == end) {
+        return strs[start];
+    }
+    else {
+        int mid = (start + end) / 2;
+        string lcpLeft = longestCommonPrefix(strs, start, mid);
+        string lcpRight = longestCommonPrefix(strs, mid + 1, end);
+        return commonPrefix(lcpLeft, lcpRight);
+    }
+}
+string commonPrefix(const string& lcpLeft, const string& lcpRight) {           // 合并操作
+    int minLength = min(lcpLeft.size(), lcpRight.size());
+    for (int i = 0; i < minLength; ++i) {
+        if (lcpLeft[i] != lcpRight[i]) {
+            return lcpLeft.substr(0, i);
+        }
+    }
+    return lcpLeft.substr(0, minLength);
+}
+--------------------------------------解法四------------------------------------------
+ // (4) 二分法 ----找出所有串的最小长度 在[0, minLength]进行二分查找 
+string longestCommonPrefix(vector<string>& strs) {
+    if (!strs.size()) {
+        return "";
+    }
+    int minLength = min_element(
+                        strs.begin(), strs.end(), 
+                        [](const string& s, const string& t) {return s.size() < t.size();})->size();
+    int low = 0, high = minLength;
+    while (low < high) {
+        int mid = (high - low + 1) / 2 + low;
+        if (isCommonPrefix(strs, mid)) {
+            low = mid;
+        }
+        else {
+            high = mid - 1;
+        }
+    }
+    return strs[0].substr(0, low);
+}
+
+bool isCommonPrefix(const vector<string>& strs, int length) {
+    string str0 = strs[0].substr(0, length);          // 把第一个串截取到 [0, minLength]范围内
+    int count = strs.size();
+    for (int i = 1; i < count; ++i) {
+        string str = strs[i];
+        for (int j = 0; j < length; ++j) {
+            if (str0[j] != str[j]) {                  // 把第一个串的各个字符与其它串的各个字符进行比较
+                return false;
+            }
+        }
+    }
+    return true;
+}
+```
