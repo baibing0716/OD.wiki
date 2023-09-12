@@ -61,14 +61,14 @@ int main() {
         
     }   
  
-    // 组装输出
+    // 组装输出------------------------------以下这段code设计巧妙
     string result = "";
     int i = 0;
     while (i < intput_nums.size()) {
-        int first = intput_nums[i];
+        int first = intput_nums[i];                      // 如果是单个数字 直接转化为字符串 如果是连续数字 则表示连续数字的起始值
         int j = 1;
-        while (j <= intput_nums.size() - 1 - i) {
-            if (intput_nums[i] + j == intput_nums[i + j]) {
+        while (j <= intput_nums.size() - 1 - i) {        // j的取值区间
+            if (intput_nums[i] + j == intput_nums[i + j]) { // 判断在 i-j的取值区间内数字是否连续
                 j++;
             } else {
                 break;
