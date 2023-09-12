@@ -37,7 +37,7 @@ int main() {
     for (auto x : v) {
         if (x.find("-") != string::npos) {
             int found = x.find("-");
-            int small_num = std::stoi(x.substr(0, found+1));
+            int small_num = std::stoi(x.substr(0, found-1));
             int big_num = std::stoi(x.substr(found + 1));
             for (int i=small_num; i <= big_num; i++) {
                 intput_nums.push_back(i);
@@ -64,6 +64,7 @@ int main() {
     // 组装输出------------------------------以下这段code设计巧妙
     string result = "";
     int i = 0;
+    // 【在i - j区间内判断连续的数字】
     while (i < intput_nums.size()) {
         int first = intput_nums[i];                      // 如果是单个数字 直接转化为字符串 如果是连续数字 则表示连续数字的起始值
         int j = 1;
@@ -77,10 +78,10 @@ int main() {
         if (j == 1) { 
             result += std::to_string(first);
             result += ",";
-            i++;
+            i++;                                            // 更新起始索引i的值
         } else {  
             result += std::to_string(first)+ "-" + std::to_string(first + j - 1) + ",";
-            i = i + j;
+            i = i + j;                                      // 更新起始索引i的值
         }
     }
    
